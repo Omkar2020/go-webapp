@@ -39,7 +39,7 @@ pipeline {
         stage('Verify') {
             steps {
                 sh 'sleep 2'
-                sh 'curl -fsS http://localhost:808 | grep "Go WebApp"'
+                sh 'curl -fsS http://localhost:8082 | grep "Go WebApp"'
             }
         }
     }
