@@ -26,18 +26,20 @@ pipeline {
             }
         }
 
-        stage('Deploy Binary') {
-            steps {
-                sh 'sudo cp go-webapp ${DEPLOY_DIR}/go-webapp'
-                sh 'sudo chown jenkins:jenkins ${DEPLOY_DIR}/go-webapp'
-                sh 'sudo systemctl restart ${SERVICE_NAME} || sudo systemctl start ${SERVICE_NAME}'
-            }
-        }
+
+  stage('Deploy Binary') {
+    steps {
+        sh 'sudo systemctl stop ${SERVICE_NAME} || true'
+        sh 'sudo cp go-webapp ${DEPLOY_DIR}/go-webapp'
+        sh 'sudo chown jenkins:jenkins ${DEPLOY_DIR}/go-webapp'
+        sh 'sudo systemctl start ${SERVICE_NAME}'
+    }
+}
 
         stage('Verify') {
             steps {
                 sh 'sleep 2'
-                sh 'curl -fsS http://localhost:8082 | grep "Go WebApp"'
+                sh 'curl -fsS http://localhost:808 | grep "Go WebApp"'
             }
         }
     }
