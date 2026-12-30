@@ -1,0 +1,6 @@
+# Go build artifact
+go-webapp
+
+# OS / editor
+.DS_Store
+*.swp
