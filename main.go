@@ -17,6 +17,7 @@ func main() {
         fmt.Fprintf(w, "Go WebApp running via Jenkins CI/CD")
 	fmt.Fprintf(w,"   ")
 	fmt.Fprintf(w,"This is by Team -- clcd ")
+	fmt.Fprintf("Hi this is clcd Team")
     })
 
     log.Printf("Server starting on :%s", port)
